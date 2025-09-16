@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caractériser la Propagation d’un Signal Sonore</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #87CEEB, #E0FFFF, #ADD8E6);
+            color: #1a2a44;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(90deg, #87CEEB, #4682B4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-bottom: 4px solid #ADD8E6;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        header p {
+            font-size: 1.5em;
+            color: #FFFFFF;
+        }
+        .objectives {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .objectives h2 {
+            color: #4682B4;
+            font-size: 2.2em;
+            border-bottom: 3px solid #4682B4;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+        .objectives ul {
+            list-style-type: square;
+            margin-left: 25px;
+            color: #1a2a44;
+        }
+        nav {
+            text-align: center;
+            padding: 20px;
+            background: rgba(70, 130, 180, 0.8);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 1.3em;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background: #ADD8E6;
+            color: #1a2a44;
+            transform: scale(1.1);
+        }
+        section {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: #4682B4;
+            font-size: 2.2em;
+            border-bottom: 3px solid #4682B4;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+        h3 {
+            color: #FF4500;
+            margin-top: 30px;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #1a2a44;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 25px;
+            color: #1a2a44;
+        }
+        iframe {
+            display: block;
+            margin: 20px auto;
+            border: 3px solid #ADD8E6;
+            border-radius: 10px;
+            max-width: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .quiz {
+            background: rgba(173, 216, 230, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ADD8E6;
+        }
+        .quiz label {
+            display: block;
+            margin: 10px 0;
+            color: #1a2a44;
+        }
+        .quiz button {
+            background: #FF4500;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .quiz button:hover {
+            background: #FF6347;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #4682B4;
+        }
+        .checklist {
+            background: rgba(173, 216, 230, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ADD8E6;
+            margin-top: 20px;
+        }
+        .checklist label {
+            display: block;
+            margin: 10px 0;
+            color: #1a2a44;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(90deg, #4682B4, #87CEEB);
+            color: #FFFFFF;
+            margin-top: 40px;
+            border-top: 4px solid #ADD8E6;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Caractériser la Propagation d’un Signal Sonore</h1>
+        <p>Site éducatif pour élèves de Bac Pro : Étude des ondes sonores.</p>
+    </header>
+    
+    <div class="objectives">
+        <h2>Objectifs d'Apprentissage</h2>
+        <ul>
+            <li>Mettre en évidence expérimentalement la nécessité d’un milieu matériel pour la propagation d’un son.</li>
+            <li>Déterminer expérimentalement la vitesse de propagation d’un son dans l’air ou dans l’eau.</li>
+            <li>Exploiter la relation liant la vitesse de propagation, la longueur d’onde et la fréquence d’une onde sonore.</li>
+            <li>Mesurer une pression acoustique et le niveau d’intensité acoustique avec un sonomètre ou un capteur.</li>
+            <li>Calculer le niveau d’intensité acoustique (en dB) à partir de la pression acoustique ou de l’intensité acoustique.</li>
+            <li>Étudier expérimentalement l’atténuation de l’intensité acoustique en fonction de la distance.</li>
+        </ul>
+    </div>
+    
+    <nav>
+        <a href="#section1">Nécessité d’un Milieu</a>
+        <a href="#section2">Vitesse de Propagation</a>
+        <a href="#section3">Relation Vitesse-Longueur-Fréquence</a>
+        <a href="#section4">Pression et Intensité</a>
+        <a href="#section5">Calcul en dB</a>
+        <a href="#section6">Atténuation</a>
+    </nav>
+    
+    <section id="section1">
+        <h2>Nécessité d’un Milieu Matériel</h2>
+        <p>Démontrez que le son a besoin d’un milieu pour se propager.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Placez une cloche sous une cloche à vide.</li>
+            <li>Faites sonner la cloche et observez avec et sans vide.</li>
+            <li>Concluez que le son ne se propage pas dans le vide.</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/JhH-O9m9yj0" title="Sound Needs a Medium - Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>Le son est une onde mécanique qui se propage par la vibration des particules d’un milieu matériel, qu’il s’agisse de gaz (comme l’air), de liquides (comme l’eau) ou de solides (comme le métal). Contrairement aux ondes électromagnétiques telles que la lumière, qui peuvent voyager dans le vide, le son nécessite la présence de matière pour transmettre ces vibrations d’une particule à l’autre sous forme de compressions et de décompressions. Une expérience classique consiste à utiliser une cloche à vide : lorsqu’une cloche sonne dans l’air, les vibrations se propagent et produisent un son audible. Cependant, si l’air est retiré par une pompe à vide, le son devient inaudible, même si la cloche continue de vibrer, démontrant que l’absence de milieu bloque la transmission. Cette propriété fondamentale est expliquée par le fait que le son est une onde de pression qui dépend de l’élasticité et de la densité du milieu. Dans l’espace, par exemple, où il n’y a pas d’atmosphère, les astronautes ne peuvent pas entendre les explosions stellaires, un fait souvent illustré dans les médias scientifiques. Cette expérience est cruciale pour comprendre les limites de la propagation sonore et ses applications, comme la conception de chambres anéchoïques pour tester l’isolation acoustique ou l’étude des communications sous-marines.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz1">
+                <p>1. Le son se propage-t-il dans le vide ?</p>
+                <label><input type="radio" name="q1" value="a"> Oui</label>
+                <label><input type="radio" name="q1" value="b"> Non</label>
+                
+                <p>2. Quel type d’onde est le son ?</p>
+                <label><input type="radio" name="q2" value="a"> Électromagnétique</label>
+                <label><input type="radio" name="q2" value="b"> Mécanique</label>
+                
+                <p>3. Que se passe-t-il sous vide ?</p>
+                <label><input type="radio" name="q3" value="a"> Le son est amplifié</label>
+                <label><input type="radio" name="q3" value="b"> Le son disparaît</label>
+                
+                <p>4. Quel milieu est le plus courant pour le son ?</p>
+                <label><input type="radio" name="q4" value="a"> Vide</label>
+                <label><input type="radio" name="q4" value="b"> Air</label>
+                
+                <button type="button" onclick="checkQuiz1()">Valider</button>
+            </form>
+            <div id="result1" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Observer sous vide.</label>
+            <label><input type="checkbox"> Conclure sur le milieu.</label>
+        </div>
+    </section>
+    
+    <section id="section2">
+        <h2>Vitesse de Propagation</h2>
+        <p>Mesurez la vitesse du son dans l’air ou l’eau.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Utilisez deux microphones espacés dans l’air.</li>
+            <li>Enregistrez le temps entre deux sons (ex. : claquement).</li>
+            <li>Calculez v = d/t (v ≈ 343 m/s dans l’air à 20°C).</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/v7Q4N1Y1R_k" title="Speed of Sound Experiment - Physics Classroom" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>La vitesse de propagation du son varie selon le milieu en raison de ses propriétés physiques, notamment l’élasticité et la densité. Dans l’air à 20°C, elle est d’environ 343 mètres par seconde, mais elle augmente avec la température (environ +0,6 m/s par degré Celsius) et peut atteindre 1480 m/s dans l’eau ou 5000 m/s dans les solides comme l’acier. Cette vitesse est déterminée expérimentalement en mesurant le temps nécessaire pour qu’un son parcoure une distance connue. Une méthode courante consiste à placer deux microphones à une distance fixe (par exemple, 10 mètres), à générer un son (comme un claquement ou une onde sonore via un haut-parleur), et à enregistrer le décalage temporel avec un oscilloscope ou un logiciel d’analyse. Si le temps mesuré est de 0,029 seconde pour 10 mètres, la vitesse est v = d/t = 10/0,029 ≈ 345 m/s, proche de la valeur théorique. Dans l’eau, la densité plus élevée et l’élasticité accrue accélèrent la propagation, utile pour le sonar. Des facteurs comme l’humidité, la pression atmosphérique ou la salinité (dans l’eau de mer) peuvent légèrement modifier ces valeurs. Cette mesure est essentielle dans des domaines variés : acoustique architecturale, ingénierie (contrôle non destructif), ou navigation maritime, où la précision des calculs dépend de la calibration des instruments et des conditions environnementales.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz2">
+                <p>1. Quelle est la vitesse dans l’air à 20°C ?</p>
+                <label><input type="radio" name="q1" value="a"> 1480 m/s</label>
+                <label><input type="radio" name="q1" value="b"> 343 m/s</label>
+                <label><input type="radio" name="q1" value="c"> 5000 m/s</label>
+                
+                <p>2. Quelle formule utilise-t-on ?</p>
+                <label><input type="radio" name="q2" value="a"> v = d/t</label>
+                <label><input type="radio" name="q2" value="b"> v = f × λ</label>
+                <label><input type="radio" name="q2" value="c"> v = p/I</label>
+                
+                <p>3. Quelle vitesse dans l’eau ?</p>
+                <label><input type="radio" name="q3" value="a"> 343 m/s</label>
+                <label><input type="radio" name="q3" value="b"> 1480 m/s</label>
+                <label><input type="radio" name="q3" value="c"> 5000 m/s</label>
+                
+                <p>4. Que mesure-t-on pour calculer v ?</p>
+                <label><input type="radio" name="q4" value="a"> Distance et temps</label>
+                <label><input type="radio" name="q4" value="b"> Pression et intensité</label>
+                <label><input type="radio" name="q4" value="c"> Fréquence et longueur</label>
+                
+                <p>5. La température augmente la vitesse dans l’air ?</p>
+                <label><input type="radio" name="q5" value="a"> Oui</label>
+                <label><input type="radio" name="q5" value="b"> Non</label>
+                
+                <button type="button" onclick="checkQuiz2()">Valider</button>
+            </form>
+            <div id="result2" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Mesurer le temps.</label>
+            <label><input type="checkbox"> Calculer la vitesse.</label>
+        </div>
+    </section>
+    
+    <section id="section3">
+        <h2>Relation Vitesse-Longueur-Fréquence</h2>
+        <p>Exploitez la relation v = f × λ.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Générez un son de fréquence connue (ex. : 1000 Hz).</li>
+            <li>Mesurez la longueur d’onde avec un oscilloscope.</li>
+            <li>Calculez v = f × λ (ex. : 343 m/s).</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/7N8g2Y5iZ5M" title="Wave Properties and Relationships - Physics Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>La relation fondamentale entre la vitesse de propagation (v), la fréquence (f) et la longueur d’onde (λ) d’une onde sonore est exprimée par la formule v = f × λ. Cette équation indique que la vitesse du son dans un milieu donné est le produit de la fréquence (nombre de cycles par seconde, en hertz) par la longueur d’onde (distance entre deux crêtes successives, en mètres). Par exemple, dans l’air à 20°C où v = 343 m/s, pour une fréquence de 1000 Hz, la longueur d’onde est λ = v/f = 343/1000 = 0,343 m. Cette relation est constante dans un milieu homogène, mais la vitesse varie selon les propriétés du milieu (air, eau, solide), influençant λ pour une fréquence donnée. Expérimentalement, on peut utiliser un générateur de fréquence pour produire un son pur (ex. : 500 Hz) et un oscilloscope ou un microphone pour mesurer la distance entre les crêtes d’une onde, confirmant la formule. Cette propriété est cruciale en acoustique pour concevoir des instruments de musique (où f détermine la note et λ la résonance) ou des ultrasons (fréquences élevées, longueurs d’onde courtes pour la précision en médecine). Des erreurs peuvent survenir si la température n’est pas contrôlée ou si le milieu n’est pas uniforme, nécessitant une calibration précise des appareils.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz3">
+                <p>1. Quelle est la formule ?</p>
+                <label><input type="radio" name="q1" value="a"> v = f × λ</label>
+                <label><input type="radio" name="q1" value="b"> v = d/t</label>
+                <label><input type="radio" name="q1" value="c"> v = p/I</label>
+                
+                <p>2. Si f = 500 Hz, v = 343 m/s, λ = ?</p>
+                <label><input type="radio" name="q2" value="a"> 0,686 m</label>
+                <label><input type="radio" name="q2" value="b"> 0,343 m</label>
+                <label><input type="radio" name="q2" value="c"> 0,171 m</label>
+                
+                <p>3. Que mesure λ ?</p>
+                <label><input type="radio" name="q3" value="a"> Fréquence</label>
+                <label><input type="radio" name="q3" value="b"> Longueur d’onde</label>
+                <label><input type="radio" name="q3" value="c"> Vitesse</label>
+                
+                <p>4. Si λ diminue, que fait f ?</p>
+                <label><input type="radio" name="q4" value="a"> Augmente</label>
+                <label><input type="radio" name="q4" value="b"> Diminue</label>
+                <label><input type="radio" name="q4" value="c"> Reste constant</label>
+                
+                <p>5. Quel outil mesure λ ?</p>
+                <label><input type="radio" name="q5" value="a"> Sonomètre</label>
+                <label><input type="radio" name="q5" value="b"> Oscilloscope</label>
+                <label><input type="radio" name="q5" value="c"> Thermomètre</label>
+                
+                <button type="button" onclick="checkQuiz3()">Valider</button>
+            </form>
+            <div id="result3" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Mesurer f et λ.</label>
+            <label><input type="checkbox"> Appliquer v = f × λ.</label>
+        </div>
+    </section>
+    
+    <section id="section4">
+        <h2>Pression et Intensité Acoustique</h2>
+        <p>Mesurez avec un sonomètre.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Utilisez un sonomètre près d’une source sonore.</li>
+            <li>Enregistrez la pression acoustique (en Pa).</li>
+            <li>Reliez à l’intensité acoustique (I ∝ p²).</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Z9i7nK1f4qM" title="Sound Pressure and Intensity Measurement - Acoustics Course" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>La pression acoustique (p) représente la variation de pression atmosphérique causée par les ondes sonores, mesurée en pascals (Pa) avec un sonomètre ou un capteur de pression. Elle est liée à l’intensité acoustique (I), qui mesure la puissance sonore par unité de surface (en watts par mètre carré, W/m²), par la relation I = p²/(ρc), où ρ est la densité du milieu (ex. : 1,2 kg/m³ pour l’air) et c la vitesse du son (343 m/s dans l’air). Expérimentalement, un sonomètre placé à 1 mètre d’une source peut enregistrer une pression de 0,02 Pa, correspondant à une intensité calculée de I = (0,02)²/(1,2 × 343) ≈ 9,8 × 10⁻⁷ W/m². L’intensité varie avec la distance et la puissance de la source, allant du seuil d’audition (10⁻¹² W/m²) à des niveaux dangereux (1 W/m²). Cette mesure est essentielle pour évaluer les niveaux de bruit dans les environnements industriels, les concerts ou les habitations, avec des normes comme 85 dB comme limite d’exposition prolongée. Les capteurs doivent être calibrés selon la fréquence, car la sensibilité humaine et des instruments diffère (ex. : pondération A pour les fréquences basses). Des erreurs peuvent survenir si le microphone est mal positionné ou si des réflexions interfèrent.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz4">
+                <p>1. Quel outil mesure la pression acoustique ?</p>
+                <label><input type="radio" name="q1" value="a"> Sonomètre</label>
+                <label><input type="radio" name="q1" value="b"> Thermomètre</label>
+                <label><input type="radio" name="q1" value="c"> Voltmètre</label>
+                
+                <p>2. I ∝ p², vrai ou faux ?</p>
+                <label><input type="radio" name="q2" value="a"> Vrai</label>
+                <label><input type="radio" name="q2" value="b"> Faux</label>
+                
+                <p>3. Quelle est l’unité de p ?</p>
+                <label><input type="radio" name="q3" value="a"> W/m²</label>
+                <label><input type="radio" name="q3" value="b"> Pa</label>
+                <label><input type="radio" name="q3" value="c"> dB</label>
+                
+                <p>4. Quelle variable influence I ?</p>
+                <label><input type="radio" name="q4" value="a"> Pression au carré</label>
+                <label><input type="radio" name="q4" value="b"> Température</label>
+                <label><input type="radio" name="q4" value="c"> Couleur</label>
+                
+                <p>5. Seuil d’audition en I ?</p>
+                <label><input type="radio" name="q5" value="a"> 10⁻¹² W/m²</label>
+                <label><input type="radio" name="q5" value="b"> 1 W/m²</label>
+                <label><input type="radio" name="q5" value="c"> 0,02 Pa</label>
+                
+                <button type="button" onclick="checkQuiz4()">Valider</button>
+            </form>
+            <div id="result4" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Utiliser un sonomètre.</label>
+            <label><input type="checkbox"> Relier p et I.</label>
+        </div>
+    </section>
+    
+    <section id="section5">
+        <h2>Calcul en dB</h2>
+        <p>Calculez le niveau d’intensité acoustique.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Mesurez p = 0,02 Pa avec un sonomètre.</li>
+            <li>Utilisez L = 20 log₁₀(p/p₀), p₀ = 2×10⁻⁵ Pa.</li>
+            <li>Calculez L ≈ 60 dB.</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/0J8zMt6-t5c" title="Decibels and Sound Level Calculation - Audio University" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>Le niveau d’intensité acoustique (L) est exprimé en décibels (dB) pour refléter la perception logarithmique humaine du son. Il se calcule à partir de la pression acoustique avec la formule L = 20 log₁₀(p/p₀), où p est la pression mesurée (en Pa) et p₀ est le seuil d’audition (2 × 10⁻⁵ Pa). Par exemple, pour p = 0,02 Pa, L = 20 log₁₀(0,02 / 2 × 10⁻⁵) = 20 log₁₀(1000) ≈ 60 dB. Alternativement, avec l’intensité acoustique (I), on utilise L = 10 log₁₀(I/I₀), où I₀ = 10⁻¹² W/m². Cette échelle logarithmique signifie qu’une augmentation de 10 dB correspond à une multiplication par 10 de l’intensité, et une augmentation de 20 dB multiplie la pression par 10. Expérimentalement, un sonomètre fournit p ou I, et le calcul est vérifié avec une calculatrice scientifique. Par exemple, une conversation normale (60 dB) a une intensité d’environ 10⁻⁶ W/m², tandis qu’un concert rock (120 dB) atteint 1 W/m². Ces valeurs sont cruciales pour respecter les normes de sécurité (ex. : 85 dB sur 8 heures) ou concevoir des espaces acoustiques. Les erreurs peuvent venir d’une mauvaise calibration ou de bruits ambiants non filtrés.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz5">
+                <p>1. Quelle est la formule pour p ?</p>
+                <label><input type="radio" name="q1" value="a"> L = 20 log₁₀(p/p₀)</label>
+                <label><input type="radio" name="q1" value="b"> L = 10 log₁₀(I/I₀)</label>
+                <label><input type="radio" name="q1" value="c"> L = p × p₀</label>
+                
+                <p>2. Quelle est p₀ ?</p>
+                <label><input type="radio" name="q2" value="a"> 2×10⁻⁵ Pa</label>
+                <label><input type="radio" name="q2" value="b"> 0,02 Pa</label>
+                <label><input type="radio" name="q2" value="c"> 10⁻¹² W/m²</label>
+                
+                <p>3. L = 60 dB, p ≈ ? (p₀ = 2×10⁻⁵ Pa)</p>
+                <label><input type="radio" name="q3" value="a"> 0,02 Pa</label>
+                <label><input type="radio" name="q3" value="b"> 0,002 Pa</label>
+                <label><input type="radio" name="q3" value="c"> 0,2 Pa</label>
+                
+                <p>4. Une augmentation de 10 dB multiplie I par ?</p>
+                <label><input type="radio" name="q4" value="a"> 2</label>
+                <label><input type="radio" name="q4" value="b"> 10</label>
+                <label><input type="radio" name="q4" value="c"> 100</label>
+                
+                <p>5. Quelle unité pour L ?</p>
+                <label><input type="radio" name="q5" value="a"> Pa</label>
+                <label><input type="radio" name="q5" value="b"> W/m²</label>
+                <label><input type="radio" name="q5" value="c"> dB</label>
+                
+                <p>6. Limite d’exposition prolongée ?</p>
+                <label><input type="radio" name="q6" value="a"> 60 dB</label>
+                <label><input type="radio" name="q6" value="b"> 85 dB</label>
+                <label><input type="radio" name="q6" value="c"> 120 dB</label>
+                
+                <button type="button" onclick="checkQuiz5()">Valider</button>
+            </form>
+            <div id="result5" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Mesurer p.</label>
+            <label><input type="checkbox"> Calculer en dB.</label>
+        </div>
+    </section>
+    
+    <section id="section6">
+        <h2>Atténuation de l’Intensité</h2>
+        <p>Étudiez la perte avec la distance.</p>
+        <h3>Étapes Expérimentales</h3>
+        <ul>
+            <li>Mesurez l’intensité à 1 m avec un sonomètre.</li>
+            <li>Répétez à 2 m, 3 m, etc.</li>
+            <li>Observez I ∝ 1/d².</li>
+        </ul>
+        <div class="card">
+            <div class="head">Outil Interactif</div>
+            <div class="body">
+                <p>Vidéo Démonstrative :</p>
+            </div>
+        </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/5v6Q7nM2vZA" title="Sound Intensity Attenuation Experiment - Acoustical Society" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <h3>Récapitulatif</h3>
+        <p>L’intensité acoustique (I) d’une onde sonore décroît avec la distance (d) selon la loi de l’inverse du carré, I ∝ 1/d², en raison de la dispersion sphérique des ondes à partir d’une source ponctuelle. Cela signifie que si l’intensité est mesurée à 1 mètre (ex. : 10⁻² W/m²), elle tombe à 10⁻³ W/m² à 3 mètres, car la surface de la sphère augmente avec le carré de la distance. Expérimentalement, on utilise un sonomètre pour mesurer l’intensité à différentes distances d’une source (haut-parleur ou claquement), en prenant soin d’éviter les réflexions sur les murs. Par exemple, à 1 m, I₁ = 10⁻² W/m², à 2 m, I₂ = I₁ / (2²) = 10⁻² / 4 = 2,5 × 10⁻³ W/m². Cette atténuation est purement géométrique dans un milieu idéal, mais des facteurs réels comme l’absorption par l’air (plus marquée à haute fréquence ou humidité), les obstacles, ou la diffusion augmentent les pertes. Cette étude est fondamentale en acoustique pour concevoir des systèmes audio (où l’atténuation limite la portée) ou évaluer les nuisances sonores (où la distance réduit l’impact). Un graphique log(I) en fonction de log(d) devrait montrer une pente de -2, confirmant la loi, avec des écarts dus aux conditions expérimentales.</p>
+        
+        <h3>Quiz Interactif</h3>
+        <div class="quiz">
+            <form id="quiz6">
+                <p>1. I ∝ 1/d², vrai ou faux ?</p>
+                <label><input type="radio" name="q1" value="a"> Vrai</label>
+                <label><input type="radio" name="q1" value="b"> Faux</label>
+                
+                <p>2. À 2 m, I est ? (I = 10⁻² W/m² à 1 m)</p>
+                <label><input type="radio" name="q2" value="a"> 1/4 de 1 m</label>
+                <label><input type="radio" name="q2" value="b"> 1/2 de 1 m</label>
+                <label><input type="radio" name="q2" value="c"> 1/8 de 1 m</label>
+                
+                <p>3. Quelle cause l’atténuation ?</p>
+                <label><input type="radio" name="q3" value="a"> Dispersion sphérique</label>
+                <label><input type="radio" name="q3" value="b"> Augmentation de f</label>
+                <label><input type="radio" name="q3" value="c"> Diminution de λ</label>
+                
+                <p>4. À 3 m, I est ? (I = 10⁻² W/m² à 1 m)</p>
+                <label><input type="radio" name="q4" value="a"> 10⁻³ W/m²</label>
+                <label><input type="radio" name="q4" value="b"> 10⁻⁴ W/m²</label>
+                <label><input type="radio" name="q4" value="c"> 10⁻² W/m²</label>
+                
+                <p>5. Que peut amplifier l’atténuation ?</p>
+                <label><input type="radio" name="q5" value="a"> Humidité</label>
+                <label><input type="radio" name="q5" value="b"> Température</label>
+                <label><input type="radio" name="q5" value="c"> Obstacles</label>
+                
+                <p>6. Quelle pente sur log(I) vs log(d) ?</p>
+                <label><input type="radio" name="q6" value="a"> -1</label>
+                <label><input type="radio" name="q6" value="b"> -2</label>
+                <label><input type="radio" name="q6" value="c"> 0</label>
+                
+                <button type="button" onclick="checkQuiz6()">Valider</button>
+            </form>
+            <div id="result6" class="result"></div>
+        </div>
+        
+        <div class="checklist">
+            <h3>Auto-Évaluation</h3>
+            <label><input type="checkbox"> Mesurer à différentes distances.</label>
+            <label><input type="checkbox"> Vérifier I ∝ 1/d².</label>
+        </div>
+    </section>
+    
+    <footer>
+        <p>Site créé pour les élèves de Bac Pro. Conforme au programme 2025. Sources : YouTube éducatif.</p>
+    </footer>
+
+    <script>
+        function checkQuiz1() { const answers = { q1: 'b', q2: 'b', q3: 'b', q4: 'b' }; let score = 0; const form = document.getElementById('quiz1').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result1').textContent = `Score : ${score}/4`; }
+        function checkQuiz2() { const answers = { q1: 'b', q2: 'a', q3: 'b', q4: 'a', q5: 'a' }; let score = 0; const form = document.getElementById('quiz2').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result2').textContent = `Score : ${score}/5`; }
+        function checkQuiz3() { const answers = { q1: 'a', q2: 'a', q3: 'b', q4: 'a', q5: 'b' }; let score = 0; const form = document.getElementById('quiz3').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result3').textContent = `Score : ${score}/5`; }
+        function checkQuiz4() { const answers = { q1: 'a', q2: 'a', q3: 'b', q4: 'a', q5: 'a' }; let score = 0; const form = document.getElementById('quiz4').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result4').textContent = `Score : ${score}/5`; }
+        function checkQuiz5() { const answers = { q1: 'a', q2: 'a', q3: 'a', q4: 'b', q5: 'c', q6: 'b' }; let score = 0; const form = document.getElementById('quiz5').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result5').textContent = `Score : ${score}/6`; }
+        function checkQuiz6() { const answers = { q1: 'a', q2: 'a', q3: 'a', q4: 'b', q5: 'c', q6: 'b' }; let score = 0; const form = document.getElementById('quiz6').elements; for (let i = 0; i < form.length - 1; i++) if (form[i].checked && form[i].value === answers[form[i].name]) score++; document.getElementById('result6').textContent = `Score : ${score}/6`; }
+    </script>
+</body>
+</html>
